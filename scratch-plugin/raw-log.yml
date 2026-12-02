@@ -1,0 +1,5 @@
+- id: session-persistence-jsonl
+  config:
+    root: '/tmp/claude-1000/-home-typhwang-git-deepseek-harness/de9bf443-4a74-484e-b9d5-8c630721a0c2/scratchpad/raw-sessions'
+    compression: none
+    packChunks: false

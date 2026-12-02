@@ -74,6 +74,12 @@ export class AppWebEntry {
         ...transport?.loadBundle === undefined ? {} : { loadBundle: transport.loadBundle },
         ...this.seams,
       })
+      // Compatibility slot for client plugins that resolve chunk externals
+      // through the legacy global module table (e.g. dsh-powerdesk's lazy
+      // chunk loader). The rc.8 bootstrap refactor (c60f132b9c) stopped
+      // publishing the instance here; restore the write-through so plugins
+      // built against the pre-rc.8 handshake keep working.
+      ;(globalThis as unknown as Record<string, unknown>).__DSH_MODULES__ = this.modules
       this.manifest = this.modules.manifest
 
       const prefetching = this.prefetchImmediateTier()

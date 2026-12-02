@@ -31,7 +31,7 @@ export interface PathOpenerInternals {
 }
 
 /** Documents a browser renders, as opposed to ones an editor merely edits. */
-const BROWSER_DOCUMENTS = new Set(['.html', '.htm', '.xhtml', '.svg'])
+const BROWSER_DOCUMENTS = new Set(['.html', '.htm', '.xhtml', '.svg', '.pdf'])
 
 /**
  * The macOS bundle registered for `https` — the default browser, as
